@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "935468665939",
+    "project_id": "bookflix-c6802",
+    "storage_bucket": "bookflix-c6802.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:935468665939:android:e650898d46205d42ffcaa6",
+        "android_client_info": {
+          "package_name": "com.example.bookflix"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "935468665939-03fbsi55pqa3utdfia8ve2rnmj9bmtlq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.bookflix",
+            "certificate_hash": "e1b48ac07deea3eef66dc9b62ac16f2b63d42900"
+          }
+        },
+        {
+          "client_id": "935468665939-bii2d2r5nr4tth0uujmu5181nukc93od.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCwaVfazfEmIFeslRmd9BiNk3xUluWB8Xw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "935468665939-bii2d2r5nr4tth0uujmu5181nukc93od.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

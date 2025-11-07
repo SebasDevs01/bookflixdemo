@@ -1,0 +1,215 @@
+Estoy desarrollando una aplicación en Flutter para Android llamada BookFlix, basada en un diseño que hice en Figma (ya tengo las capturas de referencia).
+
+“El diseño está en este link de Figma: https://www.figma.com/file/XXXXXXX/BookFlix
+Usa este diseño como referencia visual y mantén exactamente los colores, tipografía, márgenes y disposición de los elementos.”
+
+⚙️ Objetivo:
+Quiero que generes la estructura y el código base completo de la aplicación, manteniendo el diseño exactamente igual al Figma.
+
+Las pantallas principales son:
+
+Pantalla de Bienvenida / Login (LoginPage)
+
+Pantalla de Inicio (HomePage)
+
+Pantalla de Biblioteca (LibraryPage)
+
+Pantalla de Favoritos (FavoritesPage)
+
+Pantalla de Búsqueda de Libros (SearchBooksPage)
+
+Pantalla de Búsqueda de Películas (SearchMoviesPage)
+
+Pantalla de Perfil (ProfilePage)
+
+🎨 DISEÑO Y ESTILO
+
+El diseño debe verse idéntico a las imágenes de referencia: misma estructura, espaciados, botones, colores y tipografía.
+
+La tipografía principal es Poppins (usa google_fonts para aplicarla globalmente).
+
+Todos los márgenes, bordes redondeados y alineaciones deben respetar las proporciones de las capturas.
+
+El botón flotante “+” en la parte inferior derecha debe desplegar dos opciones animadas (“Libro” y “Película”), igual al diseño.
+
+El modo oscuro y claro deben funcionar con el ícono de la luna (usa Riverpod para controlar el ThemeMode).
+
+Usa el siguiente sistema de temas (ya definido):
+
+import 'package:flutter/material.dart';
+
+class AppTheme {
+  static const Color primaryColor = Color(0xFF6366F1);
+  static const Color secondaryColor = Color(0xFF8B5CF6);
+  static const Color backgroundColor = Color(0xFFFFFFFF);
+  static const Color backgroundDark = Color(0xFF0F172A);
+  static const Color cardColor = Color(0xFFFFFFFF);
+  static const Color cardColorDark = Color(0xFF1E293B);
+  static const Color foregroundColor = Color(0xFF0F172A);
+  static const Color foregroundColorDark = Color(0xFFF8FAFC);
+  static const Color accentRed = Color(0xFFEF4444);
+
+  static ThemeData lightTheme = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.light,
+    colorScheme: const ColorScheme.light(
+      primary: primaryColor,
+      background: backgroundColor,
+    ),
+    scaffoldBackgroundColor: backgroundColor,
+  );
+
+  static ThemeData darkTheme = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    colorScheme: const ColorScheme.dark(
+      primary: primaryColor,
+      background: backgroundDark,
+    ),
+    scaffoldBackgroundColor: backgroundDark,
+  );
+}
+
+🧱 ESTRUCTURA DE PROYECTO
+
+Organiza las carpetas así:
+
+lib/
+├── main.dart
+├── config/
+│   ├── theme.dart
+│   ├── api_keys.dart
+├── providers/
+│   ├── theme_provider.dart
+│   ├── books_provider.dart
+│   ├── movies_provider.dart
+├── services/
+│   ├── books_service.dart
+│   ├── movies_service.dart
+├── views/
+│   ├── login/login_page.dart
+│   ├── home/home_page.dart
+│   ├── library/library_page.dart
+│   ├── favorites/favorites_page.dart
+│   ├── search/search_books_page.dart
+│   ├── search/search_movies_page.dart
+│   ├── profile/profile_page.dart
+└── widgets/
+    ├── custom_button.dart
+    ├── custom_card.dart
+    ├── search_bar.dart
+
+📱 FUNCIONALIDAD INICIAL
+Pantalla de Bienvenida (LoginPage)
+
+Debe verse exactamente igual al diseño: logo, título “Bienvenido a BookFlix”, texto descriptivo, y tres botones:
+
+“Iniciar sesión con Google” (sin funcionalidad aún)
+
+“Registrarse con Google” (sin funcionalidad aún)
+
+“Continuar como invitado” → al presionar, debe navegar al HomePage
+
+Todos los botones deben mantener los colores y tamaños del diseño.
+
+Pantalla de Inicio (HomePage)
+
+Mostrar el saludo: “Hola, usuario prueba”
+
+Mantener los contenedores de estadísticas vacíos por ahora (“0 libros leídos”, “0 películas vistas”, etc.).
+
+Debe tener un BottomNavigationBar con tres pestañas: Biblioteca, Inicio y Favoritos.
+
+El botón flotante “+” debe mostrar dos opciones:
+
+“Libro” (azul)
+
+“Película” (rojo)
+(animación de expansión vertical igual al diseño).
+
+Pantalla de Biblioteca (LibraryPage)
+
+Pestañas “Todos”, “Completados”, “En progreso”.
+
+Filtros “Libros” y “Películas”.
+
+Modo oscuro/claro funcional.
+
+Por ahora sin contenido, solo la estructura visual.
+
+Pantalla de Favoritos (FavoritesPage)
+
+Debe mostrar la vista vacía igual a la del diseño.
+
+El botón de luna debe cambiar entre modo claro/oscuro.
+
+Pantalla de Perfil (ProfilePage)
+
+Mostrar los campos sin datos por ahora: nombre, email, biografía, géneros favoritos, autenticación biométrica, estadísticas.
+
+Estructura igual al diseño, sin lógica funcional todavía.
+
+🌐 INTEGRACIÓN DE APIs
+📚 Libros → Google Books API
+
+Endpoint: https://www.googleapis.com/books/v1/volumes?q=SEARCH_TERM&key=YOUR_API_KEY
+
+API key ya generada y guardada localmente:
+
+class ApiKeys {
+  static const googleBooks = "AIzaSyAnduaHFGL6ysoqPVWfk6jvmB9L0XexOE8";
+  static const omdb = "3c5d5c5a";
+}
+
+
+Implementar un servicio books_service.dart que use http para buscar libros.
+
+Mostrar los resultados con título, autor, año, género y descripción.
+
+Ejemplo de resultado: lista de libros con imagen, nombre y puntuación.
+
+🎬 Películas → OMDb API
+
+Endpoint: https://www.omdbapi.com/?apikey=3c5d5c5a&t=MovieTitle
+
+Servicio movies_service.dart con búsqueda por título.
+
+Mostrar resultados en formato lista igual que el diseño.
+
+🧠 GESTOR DE ESTADOS
+
+Usa Riverpod (hooks_riverpod) como gestor de estados global.
+
+Implementa un ThemeProvider para alternar entre lightTheme y darkTheme.
+
+Usa StateNotifier o AsyncNotifier para manejar las búsquedas de libros y películas.
+
+📦 DEPENDENCIAS NECESARIAS
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0
+  hooks_riverpod: ^3.0.0
+  flutter_hooks: ^0.24.0
+  go_router: ^14.0.0
+  http: ^1.2.0
+  json_annotation: ^4.8.1
+
+🚀 OBJETIVO
+
+Generar el código base completo y funcional con:
+
+Navegación con GoRouter
+
+Modo claro/oscuro dinámico
+
+Lógica del botón “Continuar como invitado”
+
+Estructura de todas las vistas con el diseño exacto del Figma
+
+Servicios listos para consumo de API (Google Books y OMDb)
+
+💡 No agregar todavía autenticación real ni Firebase; solo estructura y navegación visual.
+
+Finalmente, el código debe ser ordenado, legible, moderno y visualmente idéntico al diseño que te pasé.
